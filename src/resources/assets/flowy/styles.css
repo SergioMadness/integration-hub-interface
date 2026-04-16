@@ -292,6 +292,7 @@
 .blockelem {
     padding-top: 10px;
     width: 318px;
+    height: 60px;
     border: 1px solid transparent;
     transition-property: box-shadow, height;
     transition-duration: .2s;
@@ -511,8 +512,8 @@
 }
 
 #alertprop {
+    cursor: pointer;
     display: inline-block;
-
     font-weight: 500;
     color: #808292;
     font-size: 14px;

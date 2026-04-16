@@ -1,4 +1,8 @@
-<?php namespace professionalweb\IntegrationHub\VInterface\Providers;
+<?php
+
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\VInterface\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use professionalweb\lms\InterfaceCommon\Interfaces\Navigation\Navigation;

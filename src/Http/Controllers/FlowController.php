@@ -1,8 +1,16 @@
-<?php namespace professionalweb\IntegrationHub\VInterface\Http\Controllers;
+<?php
 
+declare(strict_types=1);
+
+namespace professionalweb\IntegrationHub\VInterface\Http\Controllers;
+
+use Illuminate\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Routing\Redirector;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Models\Flow;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Actions\Flow\GetFlow;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Actions\Flow\StoreFlow;
@@ -20,7 +28,7 @@ class FlowController extends Controller
      *
      * @param GetFlowList $action
      *
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Foundation\Application|\Illuminate\View\View
+     * @return \Illuminate\Contracts\Foundation\Application|Factory|Application|View
      */
     public function index(GetFlowList $action)
     {
@@ -34,13 +42,13 @@ class FlowController extends Controller
     /**
      * Method to create or update flow
      *
-     * @param Request       $request
-     * @param GetFlow       $getFlow
-     * @param StoreFlow     $storeAction
+     * @param Request $request
+     * @param GetFlow $getFlow
+     * @param StoreFlow $storeAction
      * @param SubsystemPool $subsystemPool
-     * @param string|null   $id
+     * @param string|null $id
      *
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Foundation\Application|RedirectResponse|\Illuminate\Routing\Redirector|\Illuminate\View\View
+     * @return \Illuminate\Contracts\Foundation\Application|Factory|Application|RedirectResponse|Redirector|View
      */
     public function edit(Request $request, GetFlow $getFlow, StoreFlow $storeAction, SubsystemPool $subsystemPool, ?string $id = null)
     {
@@ -54,7 +62,7 @@ class FlowController extends Controller
         $availableModules = $subsystemPool->getAll();
 
         return view('InterfaceHub::flow.edit', [
-            'model'            => $id !== null ? $getFlow->setId($id)->run() : new Flow(),
+            'model' => $id !== null ? $getFlow->setId($id)->run() : new Flow(),
             'availableModules' => $availableModules,
         ]);
     }
@@ -63,7 +71,7 @@ class FlowController extends Controller
      * Delete flow by id
      *
      * @param DeleteFlow $deleteFlow
-     * @param string     $id
+     * @param string $id
      *
      * @return RedirectResponse
      */

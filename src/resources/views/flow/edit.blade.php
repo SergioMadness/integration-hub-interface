@@ -62,7 +62,7 @@
                 {{--                </div>--}}
                 <div id="blocklist">
                     @foreach($availableModules as $module)
-                        <div class="blockelem create-flowy noselect">
+                        <div class="blockelem create-flowy noselect" data-alias="{{ $module['subsystemId'] }}">
                             <input type="hidden" name='blockelemtype' class="blockelemtype" value="1">
                             <div class="grabme">
                                 <img src="/professionalweb/integration-hub-interface/flowy/images/grabme.svg">
@@ -96,13 +96,14 @@
                     </div>
                     <div id="proplist">
                         <script type="text/html" id="condition-template">
+                            <button class="btn btn-sm btn-success"
+                                    data-bind="click: addCondition">@lang('InterfaceHub::flow.form.add-condition')</button>
                             <!-- ko foreach: conditions -->
                             <div class="row">
                                 <div class="col-3">
                                     @lang('InterfaceHub::flow.form.select-module')<br>
                                     <select class="form-control"
-                                            data-bind="options: $root.availableModules, optionsText: 'name', value: selectedModule, optionsCaption: '...'"></select>
-                                    <div data-bind="text: console.log(selectedModule());"></div>
+                                            data-bind="options: $root.usedModules, optionsText: 'name', value: selectedModule, optionsCaption: '...'"></select>
                                     <!-- ko if: selectedModule() -->
                                     @lang('InterfaceHub::flow.form.select-field')<br>
                                     <select class="form-control"
@@ -120,7 +121,7 @@
                                 </div>
                                 <div class="col-3">
                                     <label>@lang('InterfaceHub::flow.form.value')</label>
-                                    <input type="text" class="form-control"/>
+                                    <input type="text" data-bind="value: value" class="form-control"/>
                                 </div>
                             </div>
                             <div class="row pt-3">
@@ -139,7 +140,7 @@
                                             <span class="text-danger">*</span>
                                         </label>
                                         <select class="form-control"
-                                                data-bind="options: $root.availableModules, optionsText: 'name', value: target, optionsValue: 'alias', optionsCaption: '...'"></select>
+                                                data-bind="options: $root.usedModules, optionsText: 'name', value: target, optionsCaption: '...'"></select>
                                     </div>
                                 </div>
                             </div>
@@ -151,17 +152,29 @@
                             </div>
                             <hr>
                         </script>
-                        <div data-bind="visible: conditionsVisible" class="conditionsBlock">
+                        <div data-bind="visible: conditionsVisible, with: currentModule" class="conditionsBlock">
                             <div>
                                 <button class="btn btn-sm btn-primary"
                                         data-bind="click: addTargetBlock">@lang('InterfaceHub::flow.form.addConditionBlock')</button>
-                                <br><br>
+                                <br>
+                                <hr>
+                                <br>
                                 <!-- ko foreach: targetBlocks -->
                                 <div data-bind="template: { name: 'condition-template', data: $data }"></div>
                                 <!-- /ko -->
                             </div>
                         </div>
-                        <div data-bind="visible: propertiesVisible"></div>
+                        <div data-bind="visible: propertiesVisible, with: currentModule">
+                            <!-- ko foreach: settings -->
+                            <!-- ko if: type==='string' -->
+                            <div class="form-group ">
+                                <label for="first_name" class="control-label"
+                                       data-bind="attr:{for: alias}, text: name"></label>
+                                <input type="text" class="form-control" data-bind="value: value"/>
+                            </div>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                        </div>
                     </div>
                 </div>
             </div>
@@ -198,8 +211,9 @@
     <script>
         $(document).ready(function () {
             @foreach($availableModules as $module)
-            propertiesModelInstance.pushModule('{{ $module['subsystemId'] }}', '{{ $module['name'] }}', {!! json_encode($module['options']->getAvailableFields()) !!}, {!! json_encode($module['options']->getAvailableOutFields()) !!});
+            propertiesModelInstance.pushModule(null, '{{ $module['subsystemId'] }}', '{{ $module['name'] }}', {!! json_encode($module['options']->getOptions()) !!}, {!! json_encode($module['options']->getAvailableFields()) !!}, {!! json_encode($module['options']->getAvailableOutFields()) !!});
             @endforeach
         });
+        propertiesModelInstance.parseConfig({!! json_encode($model->data) !!});
     </script>
 @endpush
