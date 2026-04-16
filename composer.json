@@ -19,7 +19,7 @@
     "professionalweb/lms-interface-common": "dev-develop",
     "professionalweb/lms-saas": "dev-develop",
     "professionalweb/lms-saas-interface": "dev-develop",
-    "professionalweb/integration-hub-common": "dev-develop"
+    "professionalweb/integration-hub-common": "dev-improvement/upgrade"
   },
   "require-dev": {},
   "autoload": {
