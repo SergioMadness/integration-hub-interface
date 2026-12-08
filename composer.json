@@ -15,12 +15,12 @@
   "prefer-stable": true,
   "require": {
     "php": ">=8.4",
-    "laravel/framework": "^10.4",
+    "laravel/framework": "^13.0",
     "professionalweb/lms-interface-common": "dev-develop",
     "professionalweb/lms-saas": "dev-develop",
     "professionalweb/lms-saas-interface": "dev-develop",
     "professionalweb/lms-users-interface": "dev-develop",
-    "professionalweb/integration-hub-common": "dev-improvement/upgrade"
+    "professionalweb/integration-hub-common": "dev-develop"
   },
   "require-dev": {},
   "autoload": {

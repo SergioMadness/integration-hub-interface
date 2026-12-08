@@ -26,8 +26,6 @@ class FlowController extends Controller
     /**
      * Get flow list
      *
-     * @param GetFlowList $action
-     *
      * @return \Illuminate\Contracts\Foundation\Application|Factory|Application|View
      */
     public function index(GetFlowList $action)
@@ -42,10 +40,6 @@ class FlowController extends Controller
     /**
      * Method to create or update flow
      *
-     * @param Request $request
-     * @param GetFlow $getFlow
-     * @param StoreFlow $storeAction
-     * @param SubsystemPool $subsystemPool
      * @param string|null $id
      *
      * @return \Illuminate\Contracts\Foundation\Application|Factory|Application|RedirectResponse|Redirector|View
@@ -69,11 +63,6 @@ class FlowController extends Controller
 
     /**
      * Delete flow by id
-     *
-     * @param DeleteFlow $deleteFlow
-     * @param string $id
-     *
-     * @return RedirectResponse
      */
     public function delete(DeleteFlow $deleteFlow, string $id): RedirectResponse
     {
